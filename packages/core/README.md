@@ -18,8 +18,6 @@ npm install @credenza3/core-web
 
 - [SuiExtension](https://www.npmjs.com/package/@credenza3/core-web-sui-ext)
 
-  - [ZkExtension](https://www.npmjs.com/package/@credenza3/core-web-sui-zklogin-ext)
-
 - [EvmExtension](https://www.npmjs.com/package/@credenza3/core-web-evm-ext)
 
   - [MetamaskExtension](https://www.npmjs.com/package/@credenza3/core-web-evm-metamask-ext)
@@ -38,7 +36,7 @@ const sdk = new CredenzaSDK({
     ]}),
     new OAuthExtension(),
     new AccountExtension(),
-    new SuiExtension({ suiNetwork: suiNetworkName, extensions: [new ZkLoginExtension()] }),
+    new SuiExtension({ suiNetwork: suiNetworkName }),
   ],
 })
 

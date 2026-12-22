@@ -8,7 +8,6 @@
   import { AccountExtension } from '@credenza3/core-web-account-ext/src/main'
   import { EvmExtension } from '@credenza3/core-web-evm-ext/src/main'
   import { SuiExtension } from '@credenza3/core-web-sui-ext/src/main'
-  // import { ZkLoginExtension } from '@packages/sui-zk-login/src/main'
 
   import Sui from '../components/Sui.svelte'
   import Evm from '../components/Evm.svelte'
@@ -27,10 +26,9 @@
   const handleOAuthLogin = async () => {
     sdk.oauth.loginWithRedirect({
       scope:
-        'profile profile.write email phone blockchain.evm.write blockchain.evm blockchain.sui blockchain.sui.write blockchain.sui.zk',
+        'profile profile.write email phone blockchain.evm.write blockchain.evm blockchain.sui blockchain.sui.write',
       redirectUrl: window.location.href,
       responseType: 'token',
-      // nonce: sdk.sui.zkLogin.generateZkNonce(),
       //forceEmail: 'test@test.com',
     })
   }
@@ -42,11 +40,10 @@
     if (!clientServerUri) return
     sdk.oauth.loginWithRedirect({
       scope:
-        'offline.access profile profile.write email phone blockchain.evm.write blockchain.evm blockchain.sui blockchain.sui.write blockchain.sui.zk',
+        'offline.access profile profile.write email phone blockchain.evm.write blockchain.evm blockchain.sui blockchain.sui.write',
       redirectUrl: window.location.href,
       responseType: 'code',
       clientServerUri,
-      // nonce: sdk.sui.zkLogin.generateZkNonce(),
       //forceEmail: 'test@test.com',
     })
   }
@@ -86,7 +83,7 @@
       clientId: PUBLIC_CLIENT_ID,
       env: PUBLIC_ENV as (typeof CredenzaSDK.SDK_ENV)[keyof typeof CredenzaSDK.SDK_ENV],
       extensions: [
-        new SuiExtension({ suiNetwork: suiNetworkName, extensions: [] }),
+        new SuiExtension({ suiNetwork: suiNetworkName }),
         new EvmExtension({
           chainConfig: evmChainConfig,
         }),
