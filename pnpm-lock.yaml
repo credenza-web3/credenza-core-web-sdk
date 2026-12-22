@@ -217,9 +217,6 @@ importers:
       '@credenza3/core-web-sui-ext':
         specifier: workspace:*
         version: link:../../packages/sui
-      '@credenza3/core-web-sui-zklogin-ext':
-        specifier: workspace:*
-        version: link:../../packages/sui-zk-login
       '@credenza3/evm-provider':
         specifier: workspace:*
         version: link:../../packages/evm-provider
@@ -372,28 +369,6 @@ importers:
       buffer:
         specifier: ^6.0.3
         version: 6.0.3
-    devDependencies:
-      '@types/node':
-        specifier: ^26.6.6
-        version: 26.6.6
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-      vite:
-        specifier: ^8.3.8
-        version: 8.3.8(@types/node@26.6.6)
-      vite-plugin-dts:
-        specifier: ^5.1.2
-        version: 5.1.2(rolldown@1.2.19)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6))
-
-  packages/sui-zk-login:
-    dependencies:
-      '@mysten/sui':
-        specifier: ^3.0.1
-        version: 3.0.1(typescript@6.0.3)
-      jwt-decode:
-        specifier: ^4.0.0
-        version: 4.0.0
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
